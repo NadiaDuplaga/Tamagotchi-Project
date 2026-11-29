@@ -1,6 +1,6 @@
 ﻿namespace TamagotchiProject;
 
-public class Kitchen
+public class Kitchen : IRoom
 {
     
 }

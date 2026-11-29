@@ -1,6 +1,6 @@
 ﻿namespace TamagotchiProject;
 
-public class Beadroom
+public class Beadroom : IRoom
 {
     
 }

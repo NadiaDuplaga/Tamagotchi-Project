@@ -1,6 +1,6 @@
 ﻿namespace TamagotchiProject;
 
-public class Gameroom 
+public class Gameroom : IRoom
 {
     
 }
