@@ -10,6 +10,7 @@ public static class InputManager
 
     public static int ChooseOption(string prompt, int optionsCount)
     {
+        Console.Write(prompt);
         try
         {
             int option = int.Parse(Console.ReadKey().KeyChar.ToString());

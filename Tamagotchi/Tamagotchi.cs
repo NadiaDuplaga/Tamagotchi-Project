@@ -2,7 +2,7 @@
 
 public class Tamagotchi
 {
-    public Stats Stats;
+    public Stats Stats { get; }
     public readonly TamagotchiType Type;
     
     

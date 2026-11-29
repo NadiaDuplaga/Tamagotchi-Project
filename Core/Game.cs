@@ -1,4 +1,6 @@
-﻿namespace TamagotchiProject;
+﻿using System.Reflection.Emit;
+
+namespace TamagotchiProject;
 
 public class Game
 {
@@ -12,7 +14,7 @@ public class Game
     public Game()
     {
         string name = InputManager.ReadString("Podaj imię dla swojego Tamagotchi: ");
-        _tamagotchi = new Tamagotchi(name, TamagotchiType.KITTY);
+        _tamagotchi = new Cat(name);
         _consoleRenderer = new ConsoleRenderer(this);
     }
     
@@ -27,7 +29,39 @@ public class Game
         while (_isRunning)
         {
             _consoleRenderer.Draw();
-            InputManager.Pause();
+            HandleActions();
         }
+    }
+
+    private void HandleActions()
+    {
+        List<(string Label, Func<string> Run)> actions = new List<(string Label, Func<string> Run)>();
+
+        if (_tamagotchi is IClimber climber)
+        {
+            actions.Add(("Wspinaj się na drapak", climber.Climb));
+        }
+
+        if (_tamagotchi is IPurrer purrer)
+        {
+            actions.Add(("Pogłaszcz",  purrer.Purr));
+        }
+        
+        actions.Add(("Wyjście", () =>
+        {
+            _isRunning = false;
+            return null;
+        }));
+        
+        Console.WriteLine();
+        for (int i = 0; i < actions.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {actions[i].Label}");
+        }
+        
+        int choice = InputManager.ChooseOption("Wybierz akcję: ", actions.Count);
+        Console.WriteLine();
+        Console.WriteLine(actions[choice - 1].Run());
+        InputManager.Pause();
     }
 }
