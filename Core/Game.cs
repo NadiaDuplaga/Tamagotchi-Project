@@ -35,7 +35,7 @@ public class Game
 
     private void HandleActions()
     {
-        List<(string Label, Func<string> Run)> actions = new List<(string Label, Func<string> Run)>();
+        var actions = new List<(string Label, Func<string> Run)>();
 
         if (_tamagotchi is IClimber climber)
         {

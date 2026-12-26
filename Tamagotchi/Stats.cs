@@ -3,61 +3,84 @@
 public class Stats
 {
 
+    private Stat _health;
+    private Stat _happiness;
+    private Stat _hunger;
+    private Stat _energy;
+    private Stat _hygiene;
+    private int _money;
+    
     public Stats()
     {
-        _health = GameConstants.InitialHealth;
-        _happiness = GameConstants.InitialHappiness;
-        _hunger = GameConstants.InitialHunger;
-        _energy = GameConstants.InitialEnergy;
-        _hygiene = GameConstants.InitialHygiene;
+        _health = new Stat(GameConstants.InitialHealth);
+        _happiness = new Stat(GameConstants.InitialHappiness);
+        _hunger = new Stat(GameConstants.InitialHunger);
+        _energy = new Stat(GameConstants.InitialEnergy);
+        _hygiene = new Stat(GameConstants.InitialHygiene);
         _money = GameConstants.InitialMoney;
     }
+    public int Money => _money;
     
-    private int _health;
-    private int _happiness;
-    private int _hunger;
-    private int _energy;
-    private int _hygiene;
-    private int _money;
-
-    public int Money
-    {
-        get => _money;
-        set => _money = value;
-    }
-
-    public int Health
+    public Stat Health
     {
         get => _health;
         set => _health = value;
     }
 
-    public int Happiness
+    public Stat Happiness
     {
         get => _happiness;
         set => _happiness = value;
     }
 
-    public int Hunger
+    public Stat Hunger
     {
         get => _hunger;
         set => _hunger = value;
     }
 
-    public int Energy
+    public Stat Energy
     {
         get => _energy;
         set => _energy = value;
     }
 
-    public int Hygiene
+    public Stat Hygiene
     {
         get => _hygiene;
         set => _hygiene = value;
     }
 
+    public void Earn(int amount)
+    {
+        if (amount < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Nie można zrobić ujemnej kwoty");
+        }
+    }
+    
     public TamagotchiMood GetMood()
     {
+        if (Health < 40)
+        {
+            return TamagotchiMood.SICK;
+        }
+
+        if (Energy < 20)
+        {
+            return TamagotchiMood.SLEEPY;
+        }
+
+        if (Hunger < 20 || Hygiene < 20 || Happiness < 20)
+        {
+            return TamagotchiMood.SAD;
+        }
+
+        if (Happiness > 70)
+        {
+            return TamagotchiMood.HAPPY;
+        }
+
         return TamagotchiMood.NEUTRAL;
     }
 }

@@ -13,8 +13,7 @@ public class ConsoleRenderer
         Console.Clear();
         DrawTamagotchiIndicator();
         DrawTamagotchi();
-        Stats stats = _game.Tamagotchi.Stats;
-        Console.WriteLine($"Radość: {stats.Happiness}   Energia: {stats.Energy}    Pieniądza: {stats.Money}");
+        DrawStats();
     }
     
     private void DrawTamagotchiIndicator()
@@ -25,5 +24,17 @@ public class ConsoleRenderer
     private void DrawTamagotchi()
     {
         Console.WriteLine(_game.Tamagotchi.TamagotchiArt());
+    }
+
+    private void DrawStats()
+    {
+        Stats stats = _game.Tamagotchi.Stats;
+        Console.WriteLine();
+        Console.WriteLine($"Zdrowie:        {stats.Health}");
+        Console.WriteLine($"Najedzenie:     {stats.Hunger}");
+        Console.WriteLine($"Radość:         {stats.Happiness}");
+        Console.WriteLine($"Energia:        {stats.Energy}");
+        Console.WriteLine($"Higiena:        {stats.Hygiene}");
+        Console.WriteLine($"Pieniądze:      {stats.Money}");
     }
 }
