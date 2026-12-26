@@ -35,6 +35,32 @@ public class Tamagotchi
         return $"{Name} je {food.Name} (+{food.Nutrition} najedzenia, +{food.HappinessBonus} radości)";
     }
 
+    public string Wash()
+    {
+        Stats.Hygiene += 40;
+        return $"{Name} jest czysty i pachnący (+40 higieny)";
+    }
+
+    public string Sleep()
+    {
+        Stats.Energy += 40;
+        Stats.Health += 10;
+        return $"{Name} smacznie śpi (+40 energii, +10 zdrowia)";
+    }
+
+    public void Tick()
+    {
+        Stats.Energy -= 2;
+        Stats.Hunger -= 5;
+        Stats.Happiness -= 3;
+        Stats.Hygiene -= 4;
+
+        if (Stats.Hunger <= 0 || Stats.Hygiene <= 0)
+        {
+            Stats.Health -= 20;
+        }
+    }
+
     public string TamagotchiArt()
     {
         switch (Stats.GetMood())

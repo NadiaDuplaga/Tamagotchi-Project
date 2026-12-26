@@ -1,4 +1,5 @@
 ﻿using System.Reflection.Emit;
+using TamagotchiProject.Actions;
 
 namespace TamagotchiProject;
 
@@ -8,9 +9,11 @@ public class Game
     private Tamagotchi _tamagotchi;
 
     public Tamagotchi Tamagotchi => _tamagotchi;
-
+    public IRoom CurrentRoom => _currentRoom;
     private ConsoleRenderer _consoleRenderer;
     private readonly Inventory<Food> _fridge = new Inventory<Food>(9);
+    private readonly List<IRoom> _rooms;
+    private IRoom _currentRoom;
     
     public Game()
     {
@@ -21,6 +24,15 @@ public class Game
         _fridge.Add(new Food("Wojanek", 15));
         _fridge.Add(new Food("Karma", 30));
         _fridge.Add(new Food("Ryba", 30));
+
+        _rooms = new List<IRoom>
+        {
+            new Bathroom(),
+            new Kitchen(_fridge),
+            new Gameroom(),
+            new Beadroom()
+        };
+        _currentRoom = _rooms[0];
     }
     
     public void Run()
@@ -35,45 +47,34 @@ public class Game
         {
             _consoleRenderer.Draw();
             HandleActions();
+            InputManager.Pause();
         }
     }
 
     private void HandleActions()
     {
-        var actions = new List<(string Label, Func<string> Run)>();
-
-        if (_tamagotchi is IClimber climber)
-        {
-            actions.Add(("Wspinaj się na drapak", climber.Climb));
-        }
-
-        if (_tamagotchi is IPurrer purrer)
-        {
-            actions.Add(("Pogłaszcz",  purrer.Purr));
-        }
-
-        if (!_fridge.IsEmpty)
-        {
-            actions.Add(("Nakarm", FeedTamagotchi));
-        }
-        
-        actions.Add(("Wyjście", () =>
+        List<GameAction> roomActions = _currentRoom.GetActions(_tamagotchi).Where(action => action.IsAvailable(_tamagotchi)).ToList();
+        var menu = new List<GameAction>(roomActions);
+        menu.Add(new GameAction("Przejdź do innego pokoju", t => ChangeRoom()));
+        menu.Add(new GameAction("Wyjście", t =>
         {
             _isRunning = false;
             return null;
         }));
-        
+
         Console.WriteLine();
-        var chosen = InputManager.Choose("Wybierz akcję: ", actions, action => action.Label);
-        Console.WriteLine(chosen.Run());
-        InputManager.Pause();
-        
+        GameAction chosen = InputManager.Choose("Wybierz akcję: ", menu, action => action.Label);
+        Console.WriteLine(chosen.Execute(_tamagotchi));
+
+        if (roomActions.Contains(chosen))
+        {
+            _tamagotchi.Tick();
+        }
     }
 
-    private string FeedTamagotchi()
+    private string ChangeRoom()
     {
-        Food food = InputManager.Choose("Co podać? ", _fridge.Items, item => item.Name);
-        _fridge.Remoeve(food);
-        return food.Use(_tamagotchi);
+        _currentRoom = InputManager.Choose("Gdzie chcesz iść? ", _rooms, room => room.Name);
+        return $"Przechodzisz do {_currentRoom.Name}";
     }
 }

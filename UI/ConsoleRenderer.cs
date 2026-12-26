@@ -19,6 +19,7 @@ public class ConsoleRenderer
     private void DrawTamagotchiIndicator()
     {
         Console.WriteLine("Tamagotchi " + _game.Tamagotchi.Name);
+        Console.WriteLine("Pokój: " + _game.CurrentRoom.Name);
     }
 
     private void DrawTamagotchi()
