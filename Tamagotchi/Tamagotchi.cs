@@ -28,6 +28,13 @@ public class Tamagotchi
        }
     }
 
+    public string Eat(Food food)
+    {
+        Stats.Hunger += food.Nutrition;
+        Stats.Happiness += food.HappinessBonus;
+        return $"{Name} je {food.Name} (+{food.Nutrition} najedzenia, +{food.HappinessBonus} radości)";
+    }
+
     public string TamagotchiArt()
     {
         switch (Stats.GetMood())

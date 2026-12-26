@@ -10,12 +10,17 @@ public class Game
     public Tamagotchi Tamagotchi => _tamagotchi;
 
     private ConsoleRenderer _consoleRenderer;
+    private readonly Inventory<Food> _fridge = new Inventory<Food>(9);
     
     public Game()
     {
         string name = InputManager.ReadString("Podaj imię dla swojego Tamagotchi: ");
         _tamagotchi = new Cat(name);
         _consoleRenderer = new ConsoleRenderer(this);
+        
+        _fridge.Add(new Food("Wojanek", 15));
+        _fridge.Add(new Food("Karma", 30));
+        _fridge.Add(new Food("Ryba", 30));
     }
     
     public void Run()
@@ -46,6 +51,11 @@ public class Game
         {
             actions.Add(("Pogłaszcz",  purrer.Purr));
         }
+
+        if (!_fridge.IsEmpty)
+        {
+            actions.Add(("Nakarm", FeedTamagotchi));
+        }
         
         actions.Add(("Wyjście", () =>
         {
@@ -54,14 +64,16 @@ public class Game
         }));
         
         Console.WriteLine();
-        for (int i = 0; i < actions.Count; i++)
-        {
-            Console.WriteLine($"{i + 1}. {actions[i].Label}");
-        }
-        
-        int choice = InputManager.ChooseOption("Wybierz akcję: ", actions.Count);
-        Console.WriteLine();
-        Console.WriteLine(actions[choice - 1].Run());
+        var chosen = InputManager.Choose("Wybierz akcję: ", actions, action => action.Label);
+        Console.WriteLine(chosen.Run());
         InputManager.Pause();
+        
+    }
+
+    private string FeedTamagotchi()
+    {
+        Food food = InputManager.Choose("Co podać? ", _fridge.Items, item => item.Name);
+        _fridge.Remoeve(food);
+        return food.Use(_tamagotchi);
     }
 }

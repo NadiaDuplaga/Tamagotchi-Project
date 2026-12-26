@@ -26,7 +26,17 @@ public static class InputManager
         }
         return ChooseOption(prompt, optionsCount);
     }
-    
+
+    public static T Choose<T>(string prompt, IReadOnlyList<T> options, Func<T, string> label)
+    {
+        for (int i = 0; i < options.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {label(options[i])}");
+        }
+        
+        int choice = ChooseOption(prompt, options.Count);
+        return options[choice];
+    }
     public static void Pause()
     {
         Console.ReadKey();
