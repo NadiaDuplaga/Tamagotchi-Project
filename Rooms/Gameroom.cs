@@ -36,7 +36,7 @@ public class Gameroom : IRoom
         if (guess == secret)
         {
             tamagotchi.Stats.Earn(Rewand);
-            tamagotchi.Stats.Health += 15;
+            tamagotchi.Stats.Happiness += 15;
             return $"Brawo! Wygrywasz {Rewand} złotych (+15 radości, -10 energii)";
         }
 

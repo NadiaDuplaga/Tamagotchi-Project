@@ -36,7 +36,7 @@ public class Stat
     public override string ToString()
     {
         int filled = _value / 10;
-        string bar = new string('■', filled) + new string('□', filled);
+        string bar = new string('■', filled) + new string('□', 10 - filled);
         return $"[{bar}] {_value}/{MaxValue}";
     }
     

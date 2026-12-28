@@ -37,10 +37,13 @@ public static class InputManager
         }
         
         int choice = ChooseOption(prompt, options.Count);
-        return options[choice];
+        Console.WriteLine();
+        return options[choice - 1];
     }
     public static void Pause()
     {
-        Console.ReadKey();
+        Console.WriteLine();
+        Console.WriteLine("Naciśnij dowolny klawisz");
+        Console.ReadKey(true);
     }
 }

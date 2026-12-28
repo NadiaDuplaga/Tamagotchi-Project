@@ -59,6 +59,8 @@ public class Stats
         {
             throw new ArgumentOutOfRangeException(nameof(amount), "Nie można zrobić ujemnej kwoty");
         }
+        
+        _money += amount;
     }
 
     public void Spend(int amount)

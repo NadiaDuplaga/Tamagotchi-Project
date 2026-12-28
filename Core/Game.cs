@@ -56,6 +56,12 @@ public class Game
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(e.Message);
+                _isRunning = false;
+            }
+            catch (GameException e)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine(e.Message);
             }
             finally
             {
