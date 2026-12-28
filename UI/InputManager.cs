@@ -20,10 +20,12 @@ public static class InputManager
             }
             
         }
-        catch (Exception e)
+        catch (FormatException)
         {
             
         }
+        Console.WriteLine();
+        Console.WriteLine("Spróbuj jeszcze raz.");
         return ChooseOption(prompt, optionsCount);
     }
 

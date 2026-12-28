@@ -1,4 +1,6 @@
-﻿namespace TamagotchiProject;
+﻿using TamagotchiProject.Exceptions;
+
+namespace TamagotchiProject;
 
 public class Tamagotchi
 {
@@ -59,6 +61,11 @@ public class Tamagotchi
         {
             Stats.Health -= 20;
         }
+
+        if (Stats.Health <= 0)
+        {
+            throw new DeadException(Name);
+        }
     }
 
     public string TamagotchiArt()
@@ -76,8 +83,7 @@ public class Tamagotchi
             case TamagotchiMood.SICK:
                 return _tamagotchiArt.SickArt;
             default:
-                throw new ArgumentOutOfRangeException();
-            // Zrobić własny exeption w tym miejscu
+                throw new UnknownMoodException(Stats.GetMood());
         }
     }
     

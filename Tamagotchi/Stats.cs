@@ -1,4 +1,6 @@
-﻿namespace TamagotchiProject;
+﻿using TamagotchiProject.Exceptions;
+
+namespace TamagotchiProject;
 
 public class Stats
 {
@@ -57,6 +59,21 @@ public class Stats
         {
             throw new ArgumentOutOfRangeException(nameof(amount), "Nie można zrobić ujemnej kwoty");
         }
+    }
+
+    public void Spend(int amount)
+    {
+        if (amount < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Nie można wydać ujemnej kwoty");
+        }
+
+        if (amount > _money)
+        {
+            throw new NotEnoughMoneyException(amount, _money);
+        }
+        
+        _money -= amount;
     }
     
     public TamagotchiMood GetMood()

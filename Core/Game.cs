@@ -1,5 +1,6 @@
 ﻿using System.Reflection.Emit;
 using TamagotchiProject.Actions;
+using TamagotchiProject.Exceptions;
 
 namespace TamagotchiProject;
 
@@ -46,7 +47,20 @@ public class Game
         while (_isRunning)
         {
             _consoleRenderer.Draw();
-            HandleActions();
+
+            try
+            {
+                HandleActions();
+            }
+            catch (DeadException e)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                Console.ResetColor();
+            }
             InputManager.Pause();
         }
     }
